@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="lv">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Administrēšana — Tēja ar dvēseli</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="adminPage">
+
+  <!-- Galvene -->
+  <header class="adminHeader">
+
+    <a class="adminBrand" href="index.html">
+      <img src="images/logo.svg" alt="" onerror="this.style.display='none'">
+      <span>Tēja ar dvēseli</span>
+    </a>
+
+    <a class="adminBackLink" href="index.html">
+      ← Atgriezties vietnē
+    </a>
+
+  </header>
+
+
+  <main class="adminMain">
+
+    <!-- Administratora pieslēgšanās -->
+    <section id="adminLoginSection" class="adminLoginCard">
+
+      <div class="adminIcon">✿</div>
+
+      <p class="adminEyebrow">TĒJA AR DVĒSELI</p>
+
+      <h1>Administratora panelis</h1>
+
+      <p class="adminIntro">
+        Pieslēdzieties, lai pārvaldītu tēju katalogu.
+      </p>
+
+      <form id="adminLoginForm">
+
+        <label for="adminPassword">
+          Administratora parole
+        </label>
+
+        <input
+          id="adminPassword"
+          name="adminPassword"
+          type="password"
+          placeholder="Ievadiet paroli"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" class="adminPrimaryButton">
+          Pieslēgties
+        </button>
+
+        <p id="adminLoginMessage" class="adminMessage" role="status"></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- Administratora panelis -->
+    <section id="adminPanel" hidden>
+
+      <div class="adminWelcome">
+
+        <div>
+          <p class="adminEyebrow">TĒJU KATALOGS</p>
+
+          <h1>Tēju pārvaldība</h1>
+
+          <p>
+            Pievienojiet, labojiet vai dzēsiet tējas.
+          </p>
+        </div>
+
+        <button
+          id="adminLogout"
+          class="adminSecondaryButton"
+          type="button"
+        >
+          Iziet no konta
+        </button>
+
+      </div>
+
+
+      <!-- Statistika -->
+      <div class="adminStats">
+
+        <div class="adminStatCard">
+
+          <span class="adminStatLabel">
+            Tējas katalogā
+          </span>
+
+          <strong id="adminTeaCount">0</strong>
+
+        </div>
+
+      </div>
+
+
+      <p
+        id="adminPanelMessage"
+        class="adminMessage"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+
+      <div class="adminLayout">
+
+        <!-- Tēju saraksts -->
+        <section class="adminCard adminListCard">
+
+          <div class="adminSectionHeading">
+
+            <div>
+              <h2>Visas tējas</h2>
+
+              <p>
+                Izvēlieties tēju, kuru vēlaties rediģēt.
+              </p>
+            </div>
+
+          </div>
+
+
+          <label class="adminSearchLabel" for="adminSearch">
+            Meklēt tēju
+          </label>
+
+          <input
+            id="adminSearch"
+            type="search"
+            placeholder="Tējas nosaukums..."
+          >
+
+          <div id="adminTeaList" class="adminTeaList"></div>
+
+        </section>
+
+
+        <!-- Tējas pievienošanas un rediģēšanas forma -->
+        <section class="adminCard adminEditorCard" id="adminEditor">
+
+          <div class="adminSectionHeading">
+
+            <div>
+              <p class="adminEyebrow" id="adminFormEyebrow">
+                JAUNA TĒJA
+              </p>
+
+              <h2 id="adminFormTitle">
+                Pievienot tēju
+              </h2>
+
+              <p>
+                Aizpildiet informāciju par tēju.
+              </p>
+            </div>
+
+          </div>
+
+
+          <form id="adminTeaForm">
+
+            <input type="hidden" id="adminTeaIndex" value="">
+
+
+            <div class="adminFormGrid">
+
+              <!-- Tējas nosaukums -->
+              <div class="adminField adminFieldFull">
+
+                <label for="adminName">
+                  Tējas nosaukums *
+                </label>
+
+                <input
+                  id="adminName"
+                  type="text"
+                  maxlength="150"
+                  required
+                >
+
+              </div>
+
+
+              <!-- Tējas veids -->
+              <div class="adminField">
+
+                <label for="adminType">
+                  Tējas veids *
+                </label>
+
+                <select id="adminType" required>
+
+                  <option value="">Izvēlieties veidu</option>
+                  <option value="green">Zaļā tēja</option>
+                  <option value="black">Melnā tēja</option>
+                  <option value="white">Baltā tēja</option>
+                  <option value="oolong">Oolong tēja</option>
+                  <option value="herbal">Zāļu tēja</option>
+                  <option value="fruit">Augļu tēja</option>
+                  <option value="yellow">Dzeltenā tēja</option>
+                  <option value="pu-erh">Pu-erh tēja</option>
+
+                </select>
+
+              </div>
+
+
+              <!-- Izcelsmes valsts -->
+              <div class="adminField">
+
+                <label for="adminOrigin">
+                  Izcelsmes valsts
+                </label>
+
+                <input
+                  id="adminOrigin"
+                  type="text"
+                  maxlength="150"
+                >
+
+              </div>
+
+
+              <!-- Reģions -->
+              <div class="adminField adminFieldFull">
+
+                <label for="adminRegion">
+                  Reģions
+                </label>
+
+                <input
+                  id="adminRegion"
+                  type="text"
+                  maxlength="150"
+                >
+
+              </div>
+
+
+              <!-- Garša un aromāts -->
+              <div class="adminField adminFieldFull">
+
+                <label for="adminTaste">
+                  Garša un aromāts
+                </label>
+
+                <textarea id="adminTaste" rows="3"></textarea>
+
+              </div>
+
+
+              <!-- Apraksts -->
+              <div class="adminField adminFieldFull">
+
+                <label for="adminDescription">
+                  Apraksts
+                </label>
+
+                <textarea id="adminDescription" rows="4"></textarea>
+
+              </div>
+
+
+              <!-- Iedarbība -->
+              <div class="adminField adminFieldFull">
+
+                <label for="adminEffects">
+                  Iedarbība
+                </label>
+
+                <textarea id="adminEffects" rows="3"></textarea>
+
+              </div>
+
+
+              <!-- Ražošanas process -->
+              <div class="adminField adminFieldFull">
+
+                <label for="adminProduction">
+                  Ražošanas process
+                </label>
+
+                <textarea id="adminProduction" rows="3"></textarea>
+
+              </div>
+
+
+              <!-- Pagatavošana -->
+              <div class="adminField adminFieldFull">
+
+                <label for="adminBrewing">
+                  Pagatavošana
+                </label>
+
+                <textarea id="adminBrewing" rows="3"></textarea>
+
+              </div>
+
+
+              <!-- Tējas attēls -->
+              <div class="adminField adminFieldFull">
+
+                <label for="adminImageFile">
+                  Tējas attēls
+                </label>
+
+                <input
+                  id="adminImageFile"
+                  type="file"
+                  accept="image/*"
+                >
+
+                <small>
+                  Izvēlieties attēlu no sava datora.
+                  Ieteicams izmantot JPG, PNG vai WebP.
+                </small>
+
+
+                <!-- Attēla priekšskatījums -->
+                <div
+                  id="adminImagePreviewBox"
+                  class="adminImagePreviewBox"
+                  hidden
+                >
+
+                  <img
+                    id="adminImagePreview"
+                    src=""
+                    alt="Tējas attēla priekšskatījums"
+                  >
+
+                  <button
+                    id="adminRemoveImage"
+                    class="adminRemoveImage"
+                    type="button"
+                  >
+                    Noņemt attēlu
+                  </button>
+
+                </div>
+
+                <p id="adminImageStatus" class="adminSmallMessage"></p>
+
+              </div>
+
+            </div>
+
+
+            <!-- Formas pogas -->
+            <div class="adminFormActions">
+
+              <button
+                id="adminTeaSubmit"
+                class="adminPrimaryButton"
+                type="submit"
+              >
+                Pievienot tēju
+              </button>
+
+              <button
+                id="adminCancelEdit"
+                class="adminSecondaryButton"
+                type="button"
+              >
+                Notīrīt formu
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- Kājene -->
+  <footer class="adminFooter">
+    <p>© Tēja ar dvēseli</p>
+  </footer>
+
+
+  <!-- JavaScript faili -->
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>

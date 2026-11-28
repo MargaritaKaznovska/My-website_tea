@@ -1,0 +1,2150 @@
+
+/* =========================================
+   TĒJA AR DVĒSELI — GALVENAIS STILS
+   ========================================= */
+
+:root {
+  --cream: #faf9f3;
+  --text: #303a30;
+  --muted: #777e75;
+  --line: #e3e6dc;
+  --green: #486b4b;
+  --green-dark: #294c35;
+  --green-soft: #e7eee2;
+  --shadow: 0 6px 20px rgba(39, 54, 40, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body[data-theme="green"] {
+  --green: #486b4b;
+  --green-dark: #294c35;
+  --green-soft: #e7eee2;
+}
+
+body[data-theme="black"] {
+  --green: #5b4637;
+  --green-dark: #3f2d23;
+  --green-soft: #eee3d5;
+}
+
+body[data-theme="white"] {
+  --green: #6d7967;
+  --green-dark: #4c5b49;
+  --green-soft: #f0eee7;
+}
+
+body[data-theme="oolong"] {
+  --green: #776044;
+  --green-dark: #55432f;
+  --green-soft: #efe5d2;
+}
+
+body[data-theme="herbal"] {
+  --green: #567351;
+  --green-dark: #3e5d3b;
+  --green-soft: #e6efe0;
+}
+
+body[data-theme="fruit"] {
+  --green: #a25249;
+  --green-dark: #753a35;
+  --green-soft: #f5e2dc;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   PAMATNES ELEMENTI
+   ========================================= */
+
+.container {
+  width: min(1180px, calc(100% - 36px));
+  margin: 0 auto;
+}
+
+.topline {
+  height: 5px;
+  background: var(--green);
+}
+
+section {
+  min-width: 0;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   GALVENE UN NAVIGĀCIJA
+   ========================================= */
+
+header {
+  min-height: 78px;
+  background: rgba(255, 254, 249, 0.96);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+}
+
+nav a {
+  font-size: 12px;
+  color: #4d534d;
+  position: relative;
+  white-space: nowrap;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--green-dark);
+}
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  background: var(--green);
+  left: 0;
+  right: 0;
+  bottom: -10px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconBtn,
+.profileTop {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+
+.profileTop {
+  border-radius: 20px;
+  width: auto;
+  padding: 0 15px;
+  color: var(--green-dark);
+  font-size: 12px;
+}
+
+/* =========================================
+   POGAS
+   ========================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 18px;
+  font-weight: 600;
+  font-size: 12px;
+  transition: background 0.2s, transform 0.2s;
+  text-align: center;
+}
+
+.btn.primary {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+.btn.outline {
+  background: #fff;
+  border: 1px solid var(--green);
+  color: var(--green-dark);
+}
+
+.btn.full {
+  width: 100%;
+}
+
+.btn.danger {
+  background: #9b453d;
+  color: #fff;
+}
+
+.btn.danger:hover {
+  background: #78352f;
+}
+
+/* =========================================
+   SĀKUMS UN GALVENAIS ATTĒLS
+   ========================================= */
+
+.hero {
+  padding: 28px 0 22px;
+}
+
+.heroBox {
+  min-height: 360px;
+  border-radius: 3px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(31, 52, 36, 0.76),
+      rgba(31, 52, 36, 0.18)
+    ),
+    url("images/green.svg") center / cover;
+  display: flex;
+  align-items: center;
+}
+
+.heroContent {
+  padding: 60px;
+  max-width: 650px;
+  color: #fff;
+}
+
+.kicker {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.hero h1 {
+  font: 600 clamp(38px, 5vw, 60px) / 1.08
+    "Playfair Display", Georgia, serif;
+  margin: 10px 0 12px;
+}
+
+.hero p {
+  font-size: 15px;
+  max-width: 560px;
+  margin: 0 0 22px;
+  opacity: 0.95;
+}
+
+.searchHero {
+  background: #fff;
+  border-radius: 7px;
+  padding: 5px;
+  display: flex;
+  max-width: 520px;
+}
+
+.searchHero input {
+  border: 0;
+  outline: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+.searchHero button {
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  border-radius: 5px;
+  width: 45px;
+}
+
+/* =========================================
+   TĒJU KATEGORIJAS
+   ========================================= */
+
+.categoryStrip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.categoryItem {
+  padding: 18px 10px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+  transition: background 0.2s;
+}
+
+.categoryItem:last-child {
+  border-right: 0;
+}
+
+.categoryItem:hover {
+  background: var(--green-soft);
+}
+
+.categoryIcon {
+  font-size: 22px;
+  color: var(--green);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.categoryItem span:last-child {
+  font-size: 11px;
+}
+
+/* =========================================
+   SADAĻU VIRSRakSTI
+   ========================================= */
+
+.section {
+  padding: 30px 0;
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.sectionHead small {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.sectionHead h2 {
+  font: 600 27px "Playfair Display", Georgia, serif;
+  margin: 2px 0 0;
+}
+
+.viewAll {
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* =========================================
+   TĒJU KARTĪTES
+   ========================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.teaCard {
+  position: relative;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.teaCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(39, 54, 40, 0.12);
+}
+
+.teaImageLink {
+  display: block;
+  aspect-ratio: 1.3;
+  overflow: hidden;
+  background: var(--green-soft);
+}
+
+.teaImageLink img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.teaCard:hover .teaImageLink img {
+  transform: scale(1.03);
+}
+
+.teaCardBody {
+  padding: 12px 13px 14px;
+}
+
+.teaCard h3 {
+  font: 600 17px "Playfair Display", Georgia, serif;
+  margin: 4px 0;
+}
+
+.teaCard p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--green-dark);
+  background: var(--green-soft);
+  padding: 3px 7px;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.tag.black {
+  color: #5b4637;
+  background: #eee3d5;
+}
+
+.tag.white {
+  background: #f0eee7;
+}
+
+.tag.oolong {
+  background: #efe5d2;
+}
+
+.tag.herbal {
+  background: #e6efe0;
+}
+
+.tag.fruit {
+  background: #f5e2dc;
+  color: #8d453e;
+}
+
+.heart {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+  border: 0;
+  background: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 17px;
+  color: var(--green);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.heart.active,
+.bigHeart.active {
+  color: #b64e4d;
+}
+
+.savedSection {
+  background: var(--green-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* =========================================
+   TĒJU KATALOGS
+   ========================================= */
+
+.catalogTop {
+  padding: 42px 0 22px;
+}
+
+.catalogTop h1 {
+  font: 600 38px "Playfair Display", Georgia, serif;
+  margin: 0 0 5px;
+}
+
+.catalogTop p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.catalogTools {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.searchBox {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.searchBox span {
+  padding: 11px 13px;
+}
+
+.searchBox input {
+  border: 0;
+  outline: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 11px 5px;
+}
+
+.select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  padding: 0 13px;
+  min-width: 170px;
+  outline: none;
+}
+
+.categoryButtons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.categoryBtn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 11px;
+  color: #596059;
+}
+
+.categoryBtn.active,
+.categoryBtn:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.catalogMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.emptyState {
+  grid-column: 1 / -1;
+  padding: 50px 20px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  background: #fff;
+  border-radius: 8px;
+}
+
+.emptyState h3 {
+  font: 600 23px "Playfair Display", Georgia, serif;
+  margin: 0 0 5px;
+}
+
+/* =========================================
+   TĒJAS DETALIZĒTĀ LAPA
+   ========================================= */
+
+.detailPage {
+  padding: 25px 0 60px;
+}
+
+.backLink {
+  font-size: 11px;
+  color: var(--green);
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.detailHero {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.detailImage {
+  min-height: 380px;
+  background: var(--green-soft);
+}
+
+.detailImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detailMain {
+  padding: 38px;
+  min-width: 0;
+}
+
+.detailTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.detailMain h1 {
+  font: 600 44px "Playfair Display", Georgia, serif;
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bigHeart {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 25px;
+  color: var(--green);
+}
+
+.quickFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.quickFacts > div {
+  background: var(--green-soft);
+  border-radius: 7px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+.quickFacts span {
+  font-size: 19px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.quickFacts b {
+  display: block;
+  font-size: 10px;
+}
+
+.quickFacts small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 25px;
+  margin-top: 24px;
+}
+
+.detailText {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 28px;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.detailText h2 {
+  font: 600 23px "Playfair Display", Georgia, serif;
+  margin: 0 0 6px;
+}
+
+.detailText h2:not(:first-child) {
+  margin-top: 25px;
+}
+
+.detailText p {
+  margin: 0;
+  color: #5c625c;
+}
+
+.brewBox {
+  background: var(--green-soft);
+  border-radius: 8px;
+  padding: 25px;
+  height: max-content;
+}
+
+.brewBox h3 {
+  font: 600 22px "Playfair Display", Georgia, serif;
+  margin: 0 0 10px;
+}
+
+.brewBox ol {
+  padding-left: 20px;
+  color: #5e655d;
+  font-size: 12px;
+}
+
+.brewBox li {
+  padding: 4px 0;
+}
+
+/* =========================================
+   PAR MUMS
+   ========================================= */
+
+.about {
+  padding: 50px 0;
+}
+
+.aboutBox {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 55px;
+  text-align: center;
+}
+
+.aboutBox h1 {
+  font: 600 42px "Playfair Display", Georgia, serif;
+  color: var(--green-dark);
+  margin: 0 0 10px;
+}
+
+.aboutBox p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.aboutFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.aboutFact {
+  padding: 25px;
+  background: var(--green-soft);
+}
+
+.aboutFact b {
+  display: block;
+  font: 600 21px "Playfair Display", Georgia, serif;
+  margin-bottom: 4px;
+}
+
+.aboutFact span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* =========================================
+   LIETOTĀJA PROFILS
+   ========================================= */
+
+.profilePage {
+  padding: 45px 0;
+}
+
+.profileLayout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.profileSide,
+.profileMain {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 25px;
+  min-width: 0;
+}
+
+.profileAvatar {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 15px;
+  border: 5px solid var(--green-soft);
+}
+
+.profileSide {
+  text-align: center;
+}
+
+.profileSide h2 {
+  font: 600 23px "Playfair Display", Georgia, serif;
+  margin: 0;
+}
+
+.profileSide p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.profileMain h1 {
+  font: 600 32px "Playfair Display", Georgia, serif;
+  margin: 0 0 18px;
+}
+
+.profileRow {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.profileRow b {
+  color: var(--muted);
+}
+
+.upload {
+  display: inline-flex;
+  margin-top: 20px;
+}
+
+.fileInput {
+  display: none;
+}
+
+.stat {
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--green-soft);
+  border-radius: 6px;
+}
+
+.stat b {
+  font-size: 24px;
+  display: block;
+  color: var(--green-dark);
+}
+
+/* =========================================
+   KĀJENE
+   ========================================= */
+
+footer {
+  margin-top: 30px;
+  background: #203c29;
+  color: #e9eee9;
+  padding: 38px 0;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 30px;
+}
+
+footer .brand {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+footer p,
+footer a {
+  color: #cbd4cb;
+  font-size: 11px;
+}
+
+.footerTitle {
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.footerBottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 25px;
+  padding-top: 15px;
+  color: #aeb9af;
+  font-size: 10px;
+}
+
+/* =========================================
+   MODĀLIE LOGI
+   ========================================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+}
+
+.modalBack {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 39, 29, 0.52);
+  backdrop-filter: blur(3px);
+}
+
+.modalBox {
+  position: relative;
+  width: min(430px, calc(100% - 30px));
+  max-height: calc(100vh - 30px);
+  overflow-y: auto;
+  background: #fffef8;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 30px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.modalBox h2 {
+  font: 600 30px "Playfair Display", Georgia, serif;
+  margin: 4px 0;
+}
+
+.modalBox > p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 0;
+}
+
+.close {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  border: 0;
+  background: none;
+  font-size: 25px;
+  color: #6d746d;
+}
+
+.formGroup {
+  margin: 12px 0;
+}
+
+.formGroup label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 11px;
+  border-radius: 5px;
+  outline: none;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  border-color: var(--green);
+}
+
+.switchAuth {
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 13px;
+}
+
+.switchAuth button {
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.profileModalPreview {
+  text-align: center;
+}
+
+.profileModalPreview img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 5px auto 12px;
+  border: 5px solid var(--green-soft);
+}
+
+.logoutButton {
+  border: 1px solid #c8d0c8;
+  background: #fff;
+  color: #7a3c39;
+  border-radius: 6px;
+  padding: 10px 15px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   PAZIŅOJUMI
+   ========================================= */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  background: #263d2d;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 11px;
+  max-width: calc(100% - 30px);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 80;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================
+   ADMINISTRATORA PANELIS
+   ========================================= */
+
+.adminPage {
+  padding-top: 42px;
+  padding-bottom: 60px;
+}
+
+.adminPanel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.adminForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+
+.adminForm > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.adminForm .formGroup {
+  margin-bottom: 8px;
+}
+
+.adminForm textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.adminRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.adminRow:last-child {
+  border-bottom: 0;
+}
+
+.adminTeaInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.adminTeaInfo img {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--green-soft);
+}
+
+.adminTeaInfo small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.adminActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   PLANŠETES
+   ========================================= */
+
+@media (max-width: 1000px) {
+  nav {
+    gap: 14px;
+  }
+
+  .nav {
+    gap: 15px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detailHero {
+    grid-template-columns: 40% 60%;
+  }
+
+  .detailMain {
+    padding: 28px;
+  }
+
+  .detailGrid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+/* =========================================
+   MAZĀKI EKRĀNI
+   ========================================= */
+
+@media (max-width: 700px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  header {
+    height: auto;
+    min-height: 70px;
+    padding: 10px 0;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    flex: 1;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 5px 2px 8px;
+  }
+
+  nav a {
+    flex-shrink: 0;
+  }
+
+  nav a.active::after {
+    bottom: -5px;
+  }
+
+  .headerActions {
+    gap: 6px;
+  }
+
+  .heroBox {
+    min-height: 390px;
+  }
+
+  .heroContent {
+    padding: 35px 25px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .categoryStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .categoryItem:nth-child(3) {
+    border-right: 0;
+  }
+
+  .categoryItem:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalogTools {
+    flex-direction: column;
+  }
+
+  .searchBox {
+    min-height: 42px;
+  }
+
+  .select {
+    min-height: 42px;
+    width: 100%;
+  }
+
+  .detailHero {
+    grid-template-columns: 1fr;
+  }
+
+  .detailImage {
+    min-height: 280px;
+    max-height: 380px;
+  }
+
+  .detailMain {
+    padding: 25px;
+  }
+
+  .detailMain h1 {
+    font-size: 35px;
+  }
+
+  .quickFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutBox {
+    padding: 30px 20px;
+  }
+
+  .aboutFacts {
+    grid-template-columns: 1fr;
+  }
+
+  .profileLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .adminForm {
+    grid-template-columns: 1fr;
+  }
+
+  .adminForm > div:last-child {
+    grid-column: auto;
+  }
+
+  .adminPanel {
+    padding: 18px;
+  }
+
+  .adminRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .adminActions {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   TELEFONI
+   ========================================= */
+
+@media (max-width: 450px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .profileTop {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .heroContent {
+    padding: 28px 20px;
+  }
+
+  .categoryStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .categoryItem:nth-child(3) {
+    border-right: 1px solid var(--line);
+  }
+
+  .categoryItem:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .categoryItem:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teaImageLink {
+    aspect-ratio: 1.5;
+  }
+
+  .catalogTop h1 {
+    font-size: 32px;
+  }
+
+  .detailMain h1 {
+    font-size: 30px;
+  }
+
+  .detailMain {
+    padding: 20px;
+  }
+
+  .quickFacts {
+    grid-template-columns: 1fr;
+  }
+
+  .detailText {
+    padding: 20px;
+  }
+
+  .aboutBox h1 {
+    font-size: 32px;
+  }
+
+  .profileMain h1 {
+    font-size: 27px;
+  }
+
+  .profileRow {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .sectionHead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .adminPage {
+    padding-top: 25px;
+  }
+
+  .adminPanel {
+    padding: 15px;
+  }
+
+  .modalBox {
+    padding: 24px 20px;
+  }
+}
+
+/* ========================================
+   ADMINISTRATORA LAPA
+   ======================================== */
+
+.adminPage {
+  min-height: 100vh;
+  background: #f7f6ef;
+  color: #263c2e;
+}
+
+.adminHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px clamp(20px, 5vw, 70px);
+  background: #fff;
+  border-bottom: 1px solid #e5e8df;
+}
+
+.adminBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #294c37;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.adminBrand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.adminBackLink {
+  color: #456b50;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.adminBackLink:hover {
+  text-decoration: underline;
+}
+
+.adminMain {
+  width: min(1400px, 94%);
+  margin: 0 auto;
+  padding: 45px 0 70px;
+}
+
+.adminMain [hidden] {
+  display: none !important;
+}
+
+/* Pieslēgšanās */
+
+.adminLoginCard {
+  width: min(440px, 100%);
+  margin: 45px auto;
+  padding: 38px;
+  background: #fff;
+  border: 1px solid #e7e9df;
+  border-radius: 22px;
+  box-shadow: 0 14px 45px rgba(38, 60, 46, 0.07);
+}
+
+.adminIcon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: #eaf0e5;
+  color: #426b4c;
+  font-size: 30px;
+}
+
+.adminEyebrow {
+  margin: 0 0 8px;
+  color: #71866c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.adminLoginCard h1,
+.adminWelcome h1 {
+  margin: 0 0 12px;
+  color: #294c37;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.adminIntro {
+  margin: 0 0 28px;
+  color: #758076;
+  line-height: 1.6;
+}
+
+.adminLoginCard form {
+  display: grid;
+  gap: 12px;
+}
+
+.adminLoginCard label,
+.adminField label,
+.adminSearchLabel {
+  display: block;
+  margin-bottom: 7px;
+  color: #354a39;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.adminLoginCard input,
+.adminField input,
+.adminField select,
+.adminField textarea,
+.adminSearchLabel + input,
+#adminSearch {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  color: #2b3e30;
+  background: #fff;
+  border: 1px solid #dfe4d9;
+  border-radius: 10px;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.adminLoginCard input:focus,
+.adminField input:focus,
+.adminField select:focus,
+.adminField textarea:focus,
+#adminSearch:focus {
+  border-color: #6d9270;
+  box-shadow: 0 0 0 3px rgba(109, 146, 112, 0.13);
+}
+
+.adminField textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+.adminField small {
+  display: block;
+  margin-top: 8px;
+  color: #7d877d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.adminPrimaryButton,
+.adminSecondaryButton,
+.adminEditButton,
+.adminDeleteButton,
+.adminRemoveImage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 11px 17px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.adminPrimaryButton {
+  color: #fff;
+  background: #3e6849;
+  border: 1px solid #3e6849;
+}
+
+.adminPrimaryButton:hover {
+  background: #2c5137;
+  transform: translateY(-1px);
+}
+
+.adminSecondaryButton {
+  color: #385b40;
+  background: #fff;
+  border: 1px solid #dce4d8;
+}
+
+.adminSecondaryButton:hover {
+  background: #edf2e9;
+}
+
+.adminMessage {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.adminMessage:empty {
+  display: none;
+}
+
+.adminMessage.isError {
+  color: #b42318;
+}
+
+.adminMessage.isSuccess {
+  color: #286044;
+}
+
+/* Administratora sākuma skats */
+
+.adminWelcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.adminWelcome > div > p:last-child {
+  margin-bottom: 0;
+  color: #748075;
+}
+
+.adminStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.adminStatCard {
+  padding: 20px 23px;
+  background: #fff;
+  border: 1px solid #e6e9df;
+  border-radius: 15px;
+}
+
+.adminStatLabel {
+  display: block;
+  margin-bottom: 7px;
+  color: #788478;
+  font-size: 13px;
+}
+
+.adminStatCard strong {
+  color: #315b3e;
+  font-size: 30px;
+}
+
+/* Galvenais izkārtojums */
+
+.adminLayout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.adminCard {
+  min-width: 0;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e5e8df;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(38, 60, 46, 0.035);
+}
+
+.adminSectionHeading {
+  margin-bottom: 22px;
+}
+
+.adminSectionHeading h2 {
+  margin: 0 0 7px;
+  color: #294c37;
+  font-size: 23px;
+}
+
+.adminSectionHeading p:last-child {
+  margin: 0;
+  color: #788478;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.adminSearchLabel {
+  margin-top: 4px;
+}
+
+#adminSearch {
+  margin-bottom: 18px;
+}
+
+/* Tēju saraksts */
+
+.adminTeaList {
+  display: grid;
+  gap: 12px;
+}
+
+.adminTeaItem {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 13px;
+  border: 1px solid #e9ece4;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.adminTeaThumb {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 68px;
+  overflow: hidden;
+  background: #eff2e8;
+  border-radius: 10px;
+  color: #507452;
+  font-size: 25px;
+}
+
+.adminTeaThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adminTeaInfo {
+  min-width: 0;
+}
+
+.adminTeaInfo strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #304b36;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.adminTeaInfo span {
+  display: block;
+  margin-top: 5px;
+  color: #7b867a;
+  font-size: 12px;
+}
+
+.adminTeaActions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.adminEditButton,
+.adminDeleteButton {
+  min-height: 35px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.adminEditButton {
+  color: #365c40;
+  background: #edf3e9;
+  border: 1px solid #dfe9da;
+}
+
+.adminEditButton:hover {
+  background: #e1ebdc;
+}
+
+.adminDeleteButton {
+  color: #a43832;
+  background: #fff;
+  border: 1px solid #efd9d6;
+}
+
+.adminDeleteButton:hover {
+  background: #fff0ee;
+}
+
+.adminEmptyState {
+  padding: 28px 15px;
+  text-align: center;
+  background: #f8f9f5;
+  border-radius: 13px;
+}
+
+.adminEmptyState > span {
+  font-size: 30px;
+}
+
+.adminEmptyState h3 {
+  margin: 12px 0 6px;
+  color: #36583d;
+  font-size: 16px;
+}
+
+.adminEmptyState p {
+  margin: 0;
+  color: #7b867a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Tējas rediģēšanas forma */
+
+.adminFormGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+}
+
+.adminField {
+  min-width: 0;
+}
+
+.adminFieldFull {
+  grid-column: 1 / -1;
+}
+
+.adminFormActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0e8;
+}
+
+.adminImagePreviewBox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 12px;
+  background: #f6f7f1;
+  border: 1px solid #e6e9df;
+  border-radius: 12px;
+}
+
+.adminImagePreviewBox img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.adminRemoveImage {
+  min-height: 34px;
+  padding: 7px 12px;
+  color: #a43832;
+  background: #fff;
+  border: 1px solid #efd9d6;
+}
+
+.adminSmallMessage {
+  margin: 8px 0 0;
+  color: #758075;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Kājenes daļa */
+
+.adminFooter {
+  padding: 22px;
+  text-align: center;
+  color: #7c877b;
+  border-top: 1px solid #e4e8df;
+  font-size: 12px;
+}
+
+/* Pielāgošana planšetēm un telefoniem */
+
+@media (max-width: 900px) {
+  .adminLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .adminStats {
+    grid-template-columns: 1fr;
+  }
+
+  .adminListCard {
+    order: 2;
+  }
+
+  .adminEditorCard {
+    order: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .adminHeader {
+    align-items: flex-start;
+    padding: 15px;
+  }
+
+  .adminBrand {
+    font-size: 15px;
+  }
+
+  .adminBrand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .adminBackLink {
+    max-width: 120px;
+    text-align: right;
+    font-size: 12px;
+  }
+
+  .adminMain {
+    width: calc(100% - 28px);
+    padding-top: 25px;
+  }
+
+  .adminLoginCard,
+  .adminCard {
+    padding: 19px;
+    border-radius: 15px;
+  }
+
+  .adminLoginCard {
+    margin: 20px auto;
+  }
+
+  .adminWelcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .adminFormGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .adminFieldFull {
+    grid-column: auto;
+  }
+
+  .adminFormActions {
+    flex-direction: column;
+  }
+
+  .adminFormActions button {
+    width: 100%;
+  }
+}
+
+/* Administratora pieslēgšanās loga dizains */
+
+.adminLoginPage {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px 75px;
+  box-sizing: border-box;
+}
+
+.adminLoginBox {
+  width: 100%;
+  max-width: 460px;
+  padding: 38px;
+  box-sizing: border-box;
+  background: #fffdf8;
+  border: 1px solid #e7e3d8;
+  border-radius: 22px;
+  box-shadow: 0 18px 55px rgba(44, 65, 44, 0.10);
+}
+
+.adminLoginBox .kicker {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #64805b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.adminLoginBox h1 {
+  margin: 0 0 14px;
+  color: #294a35;
+  font-size: clamp(27px, 4vw, 35px);
+  line-height: 1.2;
+}
+
+.adminLoginBox > p {
+  color: #737b6e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.adminLoginBox form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.adminLoginBox .formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adminLoginBox .formGroup label {
+  color: #3b4c3c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.adminLoginBox .formGroup input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid #dcded3;
+  border-radius: 10px;
+  background: #fff;
+  color: #293c2e;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.adminLoginBox .formGroup input:focus {
+  border-color: #668568;
+  box-shadow: 0 0 0 3px rgba(102, 133, 104, .13);
+}
+
+.adminLoginBox .btn.full {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 5px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#adminLoginMessage {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.adminLoginBox .adminNote {
+  margin-top: 24px;
+  padding-top: 17px;
+  border-top: 1px solid #ecebe3;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 500px) {
+  .adminLoginPage {
+    min-height: 70vh;
+    padding: 30px 16px 45px;
+  }
+
+  .adminLoginBox {
+    padding: 25px 21px;
+    border-radius: 17px;
+  }
+}
+

@@ -1,0 +1,63 @@
+<!doctype html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Par mums — Tēja ar dvēseli</title><link rel="stylesheet" href="style.css"></head><body>
+    <div class="topline"></div>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="index.html"><img src="image/tea_icon.png" alt="">Tēja ar dvēseli</a>
+        <nav>
+          <a href="index.html">Sākums</a>
+          <a href="teas.html">Tējas</a>
+          <a href="about.html">Par mums</a>
+          <a href="favorites.html">Izlase</a>
+        </nav>
+        <div class="headerActions">
+          <a class="iconBtn" href="teas.html" aria-label="Meklēt">⌕</a>
+          <button id="profileButton" class="profileTop hidden">Mans profils</button>
+          <button id="loginButton" class="btn primary">Pieslēgties</button>
+        </div>
+      </div>
+    </header>
+    
+    <main class="about"><div class="container"><div class="aboutBox"><span class="kicker">PAR MUMS</span><h1>Tēja ar dvēseli</h1><p>Mēs vēlamies vienā vietā vienkārši un skaisti parādīt tēju daudzveidību — no izcelsmes un garšas līdz pagatavošanai.</p><div class="aboutFacts"><div class="aboutFact"><b>Daudzveidība</b><span>Zaļās, melnās, baltās, oolong, zāļu un augļu tējas.</span></div><div class="aboutFact"><b>Stāsts</b><span>Katrai tējai ir sava izcelsme un pagatavošanas tradīcija.</span></div><div class="aboutFact"><b>Tava izlase</b><span>Saglabā tējas, kuras vēlies atrast vēlāk.</span></div></div></div></div></main>
+    <footer>
+     <div class="container">
+      <div class="footerGrid">
+       <div><a class="brand" href="index.html"><img src="image/tea_icon.png" alt="">Tēja ar dvēseli</a><p>Atklāj tējas pasauli — tās garšas, izcelsmi, pagatavošanu un stāstus.</p></div>
+       <div><div class="footerTitle">Navigācija</div><p><a href="index.html">Sākums</a></p><p><a href="teas.html">Tējas katalogs</a></p><p><a href="favorites.html">Mana izlase</a></p></div>
+       <div><div class="footerTitle">Par projektu</div><p>Frontend prototips bez datubāzes. Tējas dati atrodas vienā viegli maināmā JS failā.</p></div>
+      </div>
+      <div class="footerBottom">© 2026 Tēja ar dvēseli · <a href="admin-login.html">Administratora ieeja</a></div>
+     </div>
+    </footer>
+    
+    <div id="registerModal" class="modal hidden">
+     <div class="modalBack" data-close></div>
+     <div class="modalBox">
+      <button class="close" data-close>×</button>
+      <span class="kicker">JAUNS KONTS</span>
+      <h2>Reģistrācija</h2>
+      <p>Izveido profilu, lai saglabātu tējas savā izlasē.</p>
+      <form id="registerForm">
+       <div class="formGroup"><label>LIETOTĀJVĀRDS</label><input id="regName" type="text" required placeholder="Tavs vārds"></div>
+       <div class="formGroup"><label>IZVEIDO PAROLI</label><input id="regPassword" type="password" inputmode="numeric" pattern="[0-9]+" required placeholder="Tikai cipari"></div>
+       <div class="formGroup"><label>ATKĀRTO PAROLI</label><input id="regPasswordRepeat" type="password" inputmode="numeric" pattern="[0-9]+" required placeholder="Atkārto paroli"></div>
+       <button class="btn primary full" type="submit">Reģistrēties</button>
+      </form>
+      <div class="switchAuth">Jau ir konts? <button type="button" data-open-login data-close>Pieslēgties</button></div>
+     </div>
+    </div>
+    <div id="loginModal" class="modal hidden">
+     <div class="modalBack" data-close></div>
+     <div class="modalBox">
+      <button class="close" data-close>×</button>
+      <span class="kicker">KONTS</span>
+      <h2>Pieslēgties</h2>
+      <p>Ievadi savu lietotājvārdu un paroli.</p>
+      <form id="loginForm">
+       <div class="formGroup"><label>LIETOTĀJVĀRDS</label><input id="loginName" type="text" required placeholder="Tavs vārds"></div>
+       <div class="formGroup"><label>PAROLE</label><input id="loginPassword" type="password" inputmode="numeric" pattern="[0-9]+" required placeholder="Tava parole"></div>
+       <button class="btn primary full" type="submit">Pieslēgties</button>
+      </form>
+      <div class="switchAuth">Nav konta? <button type="button" data-open-register data-close>Reģistrēties</button></div>
+     </div>
+    </div>
+    <div id="toast" class="toast"></div><script src="data.js"></script><script src="app.js"></script></body></html>

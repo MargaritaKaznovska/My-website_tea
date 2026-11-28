@@ -1,0 +1,75 @@
+
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administratora ieeja — Tēja ar dvēseli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="adminPage">
+  <div class="topline"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="image/tea_icon.png" alt="">
+        Tēja ar dvēseli
+      </a>
+      <a class="btn outline" href="index.html">← Atpakaļ uz vietni</a>
+    </div>
+  </header>
+
+  <main class="adminLoginPage">
+    <div class="adminLoginBox">
+      <span class="kicker">ADMINISTRĀCIJA</span>
+      <h1>Administratora ieeja</h1>
+      <p>
+        Pieslēdzies, lai pārvaldītu tēju katalogu:
+        pievienotu, rediģētu un dzēstu tējas.
+      </p>
+
+      <form id="adminLoginForm">
+        <div class="formGroup">
+          <label for="adminName">LIETOTĀJVĀRDS</label>
+          <input
+            id="adminName"
+            name="adminName"
+            type="text"
+            autocomplete="username"
+            required
+            placeholder="Administratora vārds"
+          >
+        </div>
+
+        <div class="formGroup">
+          <label for="adminPassword">PAROLE</label>
+          <input
+            id="adminPassword"
+            name="adminPassword"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="Administratora parole"
+          >
+        </div>
+
+        <button class="btn primary full" type="submit">
+          Pieslēgties
+        </button>
+
+        <p id="adminLoginMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="adminNote">
+        Administratora piekļuve paredzēta tēju kataloga pārvaldībai.
+      </p>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="admin-login.js"></script>
+</body>
+</html>
